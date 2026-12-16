@@ -1,0 +1,264 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --background: #eef2ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #ef4444;
+    --success: #22c55e;
+}
+
+body {
+    min-height: 100vh;
+    padding: 60px 16px;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.todo-app {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+
+.app-header {
+    margin-bottom: 28px;
+}
+
+.app-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.app-header p {
+    color: var(--muted);
+}
+
+/* Form */
+
+#todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #f8fafc;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+.add-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    white-space: nowrap;
+}
+
+.add-button:hover {
+    background: var(--primary-hover);
+}
+
+/* Search */
+
+.search {
+    margin-bottom: 20px;
+}
+
+/* Filters */
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.filter-button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: var(--muted);
+}
+
+.filter-button:hover {
+    background: #e2e8f0;
+}
+
+.filter-button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Todo list */
+
+#todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.todo-item:hover {
+    background: #f8fafc;
+}
+
+.todo-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--success);
+    cursor: pointer;
+}
+
+/* Task buttons */
+
+.edit-button,
+.delete-button {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.edit-button {
+    background: #e0e7ff;
+    color: var(--primary);
+}
+
+.edit-button:hover {
+    background: #c7d2fe;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+.edit-input {
+    flex: 1;
+    padding: 8px;
+}
+
+/* Footer */
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+#clear-completed {
+    border: none;
+    background: transparent;
+    color: var(--danger);
+}
+
+#clear-completed:hover {
+    text-decoration: underline;
+}
+
+.empty-message {
+    padding: 30px 10px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .todo-app {
+        padding: 20px;
+    }
+
+    #todo-form {
+        flex-direction: column;
+    }
+
+    .filter-button {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .todo-item {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

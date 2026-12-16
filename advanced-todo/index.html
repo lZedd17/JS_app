@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="todo-app">
+        <header class="app-header">
+            <h1>My Tasks</h1>
+            <p>Управляй своими задачами</p>
+        </header>
+
+        <form id="todo-form">
+            <input
+                type="text"
+                id="todo-input"
+                placeholder="Введите новую задачу..."
+                aria-label="Новая задача"
+                autocomplete="off"
+                required
+            >
+            <button type="submit" class="add-button">
+                + Добавить
+            </button>
+        </form>
+
+        <div class="search">
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Поиск задач..."
+                aria-label="Поиск задач"
+            >
+        </div>
+
+        <div id="filters" class="filters">
+            <button type="button" class="filter-button active" data-filter="all">
+                Все
+            </button>
+            <button type="button" class="filter-button" data-filter="active">
+                Активные
+            </button>
+            <button type="button" class="filter-button" data-filter="completed">
+                Выполненные
+            </button>
+        </div>
+
+        <ul id="todo-list"></ul>
+
+        <footer class="app-footer">
+            <span id="task-count">Осталось задач: 0</span>
+            <button type="button" id="clear-completed">
+                Очистить выполненные
+            </button>
+        </footer>
+    </main>
+
+</body>
+</html>
