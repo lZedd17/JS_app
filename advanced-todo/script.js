@@ -31,10 +31,20 @@ if(savedTasks !== null) {
 }
 
 let editingId = null;
+let currentFilter = 'all';
 
 function  renderTasks() {
     list.innerHTML ='';
-    tasks.forEach(task => {
+      const searchText = searchInput.value.trim().toLowerCase();
+    const filterTasks = tasks.filter(task =>{
+        const matchesSearch = task.text.toLowerCase().includes(searchText);
+        const matchesStatus = currentFilter === 'all' ||
+         currentFilter ==='active' && !task.completed  ||
+          currentFilter === "completed" && task.completed;
+        return matchesSearch && matchesStatus;
+
+    } );
+    filterTasks.forEach(task => {
         const li = document.createElement('li');
         li.classList.add('todo-item');
         
@@ -42,6 +52,7 @@ function  renderTasks() {
         if(task.completed) {
             li.classList.add('completed')
         }
+
         const checkBox = document.createElement('input');
 
         checkBox.addEventListener('change', (e) => {
@@ -86,9 +97,15 @@ function  renderTasks() {
         li.append(checkBox, span, editButton, deleteButton);
         list.append(li)
 
+      
+
     })
 }
+searchInput.addEventListener('input', () => {
 
+    renderTasks();
+
+})
 function saveTasks() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
 
@@ -119,5 +136,14 @@ form.addEventListener('submit', (e)=>{
     input.value  = '';
     input.focus();
 })
+
+filters.addEventListener('click', (e) =>{
+    const button = e.target.closest('button')
+ if(!button) return;
+ currentFilter = button.dataset.filter;
+ renderTasks();
+ 
+})
+
     
     renderTasks()
