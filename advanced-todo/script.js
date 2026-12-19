@@ -53,6 +53,9 @@ function  renderTasks() {
             li.classList.add('completed')
         }
 
+
+       
+
         const checkBox = document.createElement('input');
 
         checkBox.addEventListener('change', (e) => {
@@ -90,6 +93,10 @@ function  renderTasks() {
           deleteButton.addEventListener('click',(e)=>{
             const id = Number(li.dataset.id);
              tasks = tasks.filter( task => task.id !== id )
+             if(editingId === id){
+                editingId = null;
+                input.value = ''
+             }
               saveTasks()
              renderTasks()
         })
@@ -100,7 +107,21 @@ function  renderTasks() {
       
 
     })
+        const activeCount = tasks.filter(task => !task.completed).length
+        taskCount.textContent = activeCount;
 }
+
+ clearCompletedButton.addEventListener('click' , () => {
+            tasks = tasks.filter(task => !task.completed)
+            if(editingId !== null && !tasks.some(task => task.id === editingId) ){
+                editingId = null;
+                input.value ='';
+            }
+            
+            
+            saveTasks();
+            renderTasks();
+        })
 searchInput.addEventListener('input', () => {
 
     renderTasks();
@@ -113,7 +134,6 @@ function saveTasks() {
 
 form.addEventListener('submit', (e)=>{
     e.preventDefault();
-   
    
     const inputText = document.getElementById('todo-input').value.trim();
      if(inputText === '') return;
@@ -144,6 +164,7 @@ filters.addEventListener('click', (e) =>{
  renderTasks();
  
 })
+
 
     
     renderTasks()
