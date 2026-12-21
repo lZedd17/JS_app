@@ -1,0 +1,290 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #16a34a;
+    --primary-hover: #15803d;
+    --background: #f0f4f2;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 16px;
+}
+
+.app {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Шапка приложения */
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.app-header p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Форма добавления */
+
+#shopping-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input,
+button {
+    font: inherit;
+}
+
+input {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+#product-input {
+    flex: 1;
+}
+
+#quantity-input {
+    width: 75px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.add-button {
+    padding: 12px 18px;
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.add-button:hover {
+    background: var(--primary-hover);
+}
+
+/* Поиск */
+
+.search {
+    margin-bottom: 20px;
+}
+
+#search-input {
+    width: 100%;
+}
+
+/* Фильтры */
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filter-button {
+    padding: 10px 14px;
+    background: var(--background);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.filter-button:hover {
+    background: #dcfce7;
+}
+
+.filter-button.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Список покупок */
+
+#shopping-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.shopping-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #f7f9f8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.product-checkbox {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.product-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.product-quantity {
+    padding: 5px 10px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Купленные товары */
+
+.shopping-item.purchased {
+    opacity: 0.65;
+}
+
+.shopping-item.purchased .product-name {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* Кнопки редактирования и удаления */
+
+.edit-button,
+.delete-button {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.edit-button {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.edit-button:hover {
+    background: #cbd5e1;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+/* Нижняя часть приложения */
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+#product-count {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#clear-purchased {
+    padding: 10px 12px;
+    background: #fee2e2;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+#clear-purchased:hover {
+    background: #fecaca;
+}
+
+/* Адаптивность */
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .app {
+        padding: 18px;
+    }
+
+    .app-header h1 {
+        font-size: 24px;
+    }
+
+    #shopping-form {
+        flex-wrap: wrap;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .filter-button {
+        flex: 1;
+        padding: 10px;
+        white-space: nowrap;
+    }
+
+    .shopping-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .app-footer {
+        flex-wrap: wrap;
+    }
+}

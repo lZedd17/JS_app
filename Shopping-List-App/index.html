@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="app">
+
+        <header class="app-header">
+            <h1>🛒 Список покупок</h1>
+            <p>Планируй покупки и ничего не забывай</p>
+        </header>
+
+        <form id="shopping-form">
+            <input
+                type="text"
+                id="product-input"
+                placeholder="Название товара"
+                aria-label="Название товара"
+                autocomplete="off"
+                required
+            >
+
+            <input
+                type="number"
+                id="quantity-input"
+                aria-label="Количество"
+                min="1"
+                value="1"
+                required
+            >
+
+            <button type="submit" class="add-button">
+                + Добавить
+            </button>
+        </form>
+
+        <div class="search">
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Поиск товаров..."
+                aria-label="Поиск товаров"
+            >
+        </div>
+
+        <div id="filters" class="filters">
+            <button type="button" class="filter-button active" data-filter="all">
+                Все
+            </button>
+
+            <button type="button" class="filter-button" data-filter="pending">
+                Нужно купить
+            </button>
+
+            <button type="button" class="filter-button" data-filter="purchased">
+                Куплено
+            </button>
+        </div>
+
+        <ul id="shopping-list"></ul>
+
+        <footer class="app-footer">
+            <span id="product-count">
+                Осталось купить: 0
+            </span>
+
+            <button type="button" id="clear-purchased">
+                Очистить купленные
+            </button>
+        </footer>
+
+    </main>
+
+</body>
+</html>
