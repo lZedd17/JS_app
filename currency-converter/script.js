@@ -3,6 +3,7 @@ const amount = document.querySelector('#amount');
 const fromCurrency = document.querySelector('#fromCurrency');
 const toCurrency = document.querySelector('#toCurrency');
 const result = document.querySelector('#result');
+const convertButton = document.querySelector('#convertButton');
 
 currencyForm.addEventListener('submit',  async(e) => {
     e.preventDefault();
@@ -13,8 +14,14 @@ currencyForm.addEventListener('submit',  async(e) => {
         result.textContent = 'Введите правильную сумму';
         return;
     }
+    if(from === to) {
+         result.textContent = amountValue.toFixed(2) + ' ' + to;
+         return 
+    }
     try{
+        result.textContent = "Загрузка...";
     const url = `https://api.frankfurter.dev/v2/rate/${from}/${to}`;
+    convertButton.disabled = true;
     
     const response = await fetch(url);
     if(!response.ok) {
@@ -25,8 +32,11 @@ currencyForm.addEventListener('submit',  async(e) => {
 
     result.textContent = convertedAmount.toFixed(2) + ' ' + to;
     }
-    catch {
-        result.textContent = console.error();
-        
+    catch(error) {
+        console.error(error)
+        result.textContent = 'Произошла ошибка';
+    }
+    finally {
+        convertButton.disabled = false;
     }
 })
