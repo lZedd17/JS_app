@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер валют</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="converter">
+        <h1>Конвертер валют</h1>
+
+        <form id="currencyForm">
+            <label for="amount">Сумма</label>
+            <input type="number" id="amount"
+                   value="100" min="0.01"
+                   step="any" required>
+
+            <div class="currency-row">
+                <div class="currency-field">
+                    <label for="fromCurrency">Из валюты</label>
+                    <select id="fromCurrency">
+                        <option value="USD">USD — Доллар</option>
+                        <option value="EUR">EUR — Евро</option>
+                        <option value="UAH">UAH — Гривна</option>
+                        <option value="PLN">PLN — Злотый</option>
+                        <option value="GBP">GBP — Фунт</option>
+                    </select>
+                </div>
+
+                <div class="currency-field">
+                    <label for="toCurrency">В валюту</label>
+                    <select id="toCurrency">
+                        <option value="UAH">UAH — Гривна</option>
+                        <option value="USD">USD — Доллар</option>
+                        <option value="EUR">EUR — Евро</option>
+                        <option value="PLN">PLN — Злотый</option>
+                        <option value="GBP">GBP — Фунт</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">
+                Конвертировать
+            </button>
+        </form>
+
+        <div class="result" id="result">
+            Результат конвертации
+        </div>
+    </main>
+
+</body>
+</html>
