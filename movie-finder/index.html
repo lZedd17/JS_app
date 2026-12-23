@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">🎬 Movie Finder</a>
+
+            <button id="favoritesButton" class="favorites-button">
+                ♡ Избранное
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Найди свой фильм</h1>
+            <p>Открой для себя мир кино</p>
+
+            <form id="searchForm" class="search-form">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Введите название фильма..."
+                    aria-label="Название фильма"
+                    required
+                >
+
+                <button type="submit" id="searchButton">
+                    Найти
+                </button>
+            </form>
+        </section>
+
+        <section class="movies-section">
+
+            <h2 id="sectionTitle">Результаты поиска</h2>
+
+            <p id="status" class="status" aria-live="polite">
+                Введите название фильма, чтобы начать поиск
+            </p>
+
+            <div id="moviesList" class="movies-grid">
+                <!-- Здесь появятся карточки фильмов -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Movie Finder © 2026</p>
+    </footer>
+
+</body>
+</html>

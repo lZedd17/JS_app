@@ -1,0 +1,253 @@
+
+:root {
+    --background: #10141e;
+    --card: #202635;
+    --accent: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #303646;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Шапка */
+
+.header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--text);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.favorites-button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.favorites-button:hover {
+    background: var(--accent);
+}
+
+/* Поиск */
+
+main {
+    flex: 1;
+}
+
+.hero {
+    padding: 65px 0 45px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    max-width: 650px;
+    margin: 30px auto 0;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.search-form input:focus {
+    outline: 2px solid var(--accent);
+}
+
+.search-form button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.search-form button:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+/* Результаты поиска */
+
+.movies-section {
+    padding: 20px 0 50px;
+}
+
+.movies-section h2 {
+    margin-bottom: 20px;
+}
+
+.status {
+    color: var(--muted);
+    text-align: center;
+    margin: 25px 0;
+}
+
+.status:empty {
+    display: none;
+}
+
+/* Сетка фильмов */
+
+.movies-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(210px, 1fr));
+    gap: 24px;
+}
+
+/* Карточка фильма */
+
+.movie-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.movie-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--border);
+}
+
+.movie-info {
+    padding: 16px;
+}
+
+.movie-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.movie-year {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.favorite-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+}
+
+.favorite-button:hover,
+.favorite-button.active {
+    background: var(--accent);
+}
+
+/* Подвал */
+
+.footer {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+/* Адаптивность */
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 40px 0 25px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .movie-info {
+        padding: 12px;
+    }
+
+    .movie-title {
+        font-size: 15px;
+    }
+}
